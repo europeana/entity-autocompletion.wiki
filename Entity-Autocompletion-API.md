@@ -1,8 +1,8 @@
 # Europeana Entity Autocompletion API
 
-The Europeana Entity Autocompletion API will allow users to perform queries using standard keywords, entities, or both. The API suggests a list of entities that could be represented by the user query. e.g.,  for the query leonard, it would suggest the entities “Leonardo da Vinci” “Leo Tolstoy” or “Leonard Cohen”.  While the user types a query, the list of entities will evolve to present just the entities that could be represented by the current substring. 
+The Europeana Entity Autocompletion API will allow users to perform queries using standard keywords, entities, or both. The API suggests a list of entities that could be represented by the user query. e.g.,  for the query leonard, it would suggest the entities “Leonardo da Vinci” “Leo Tolstoy” or “Leonard Cohen”.  
 
-As an example, if the user types “Pi”, entities like “Pisa” and “Picasso” could be suggested, but then if he adds a c, i.e., “Pic”, Pisa would be removed from the list of the candidates. 
+While the user types a query, the list of entities will evolve to present just the entities that could be represented by the current substring. As an example, if the user types “Pi”, entities like “Pisa” and “Picasso” could be suggested, but then if he adds a c, i.e., “Pic”, Pisa would be removed from the list of the candidates. 
 
 It is also important to support:
 * Multiple ways to mention the same entity: Picasso could be referred as picasso, pablo ruiz picasso or pablo ruiz y picasso, it is important to catch all the different ways to mention an entity; 
@@ -13,8 +13,10 @@ The user should be able to query mixing entities and simple keywords. This would
 
 Everytime the user presses enter or select a suggested entity a search is performed. The user can build a complex query combining entity queries with keyword queries. (The interface not only suggests entities, but also will auto 'completes' the suggestions. But then it's just a UI thing, either I click on an entity from the suggestions, or I press enter indicating I agree with the autocompletion. For both actions, a search should be performed).
 
-Example the system should allow to compose the query Leonardo Da Vinci life, where leonardo is an entity while “life” is a keyword. 
+Example the system should allow to compose the query Leonardo Da Vinci life, where Leonardo is an entity while “life” is a keyword. 
 
-**Please Note**: the javascript logic will have to query the rest service every time the user press a key (the request rate will have to be configurable, otherwise it could overaload the api, in the prototype we used the Twitter’s library Typeahead which allows to set up the client caching and the maximum rate)
+**Please Note**: the javascript logic will have to query the rest service every time the user press a key (the request rate will have to be configurable, otherwise it could overaload the api, in the prototype we used the Twitter’s library Typeahead which allows to set up the client caching and the maximum rate).
 
+The Solr Server is queried by the rest service that implements the REST API described before. We have built a prototype which consists of a back end in Solr+Java, that exposes a REST service using JAX-RS. The GUI is built using the jQuery framework and the Twitter’s API called Typeahead, to implement the entity suggestions. Suggestions for a query are ranked using the Solr NGram Feature.
 
+At the moment the Entity Collection contains the English surface forms, so the service works only for the English language. Other surface forms have been added to the index: Italian, French, German, so language specific auto-completion could be implemented. Moreover, the Entity Collections contains only entities of type AGENT and CONCEPT, so the service will only complete queries about agents.

@@ -1,1 +1,3 @@
-m
+In order to evaluate how successful the entity ranking function for the auto-completion, we have created a Logger which stores all activity on the demo. We sampled several frequent queries from Europeana logs which we have used as queries also for the Entity Autocompletion Demo. After this we were able to match queries to the adequate entities [6]. After this we manually annotated the given queries (more appropriately beginnings of queries e.g. "moz" for Mozart) with the correctly matching entity, so as to create a benchmark dataset of pairs (user query, desired entity).
+
+Using this mapping we were able to test the average position of the correct entities in the suggestion list for the selected queries, with different types of ranking and boosting functions. We performed Grid Search for finding the best weights for the fields in the ranking function.

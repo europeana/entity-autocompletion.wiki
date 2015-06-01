@@ -14,3 +14,7 @@ The user should be able to query mixing entities and simple keywords. This would
 Everytime the user presses enter or select a suggested entity a search is performed. The user can build a complex query combining entity queries with keyword queries. (The interface not only suggests entities, but also will auto 'completes' the suggestions. But then it's just a UI thing, either I click on an entity from the suggestions, or I press enter indicating I agree with the autocompletion. For both actions, a search should be performed).
 
 Example the system should allow to compose the query Leonardo Da Vinci life, where leonardo is an entity while “life” is a keyword. 
+
+**Please Note**: the javascript logic will have to query the rest service every time the user press a key (the request rate will have to be configurable, otherwise it could overaload the api, in the prototype we used the Twitter’s library Typeahead which allows to set up the client caching and the maximum rate)
+
+

@@ -6,4 +6,4 @@ In order to run the services, we create two separate screens (e.g. `screen -S so
 * solr: `./scripts/start-solr-server.sh`
 * rest: `./scripts/start-rest-service.sh`
 
-Currently available: node5.novello.isti.cnr.it:8888/
+Currently available: http://node5.novello.isti.cnr.it:8888/

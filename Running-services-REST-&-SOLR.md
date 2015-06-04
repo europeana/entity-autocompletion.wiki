@@ -5,3 +5,5 @@ The entity autocompletion, as explained in the API description, is made of two c
 In order to run the services, we create two separate screens (e.g. `screen -S sorl`) where we deploy the following bash scripts:
 * solr: `./scripts/start-solr-server.sh`
 * rest: `./scripts/start-rest-service.sh`
+
+Currently available: node5.novello.isti.cnr.it:8888/

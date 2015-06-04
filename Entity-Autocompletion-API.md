@@ -11,7 +11,7 @@ It is also important to support:
 ### Keywords and Entities
 The user should be able to query mixing entities and simple keywords. This would be supported by the html interface and the javascript client. If the user selects one of the suggested entities, the system must show the selected entity in the query textbox, otherwise if the user avoid to select an entity for the substring the interface must present a keyword.
 
-Everytime the user presses enter or select a suggested entity a search is performed. The user can build a complex query combining entity queries with keyword queries. (The interface not only suggests entities, but also will auto 'completes' the suggestions. But then it's just a UI thing, either I click on an entity from the suggestions, or I press enter indicating I agree with the autocompletion. For both actions, a search should be performed).
+Everytime the user presses enter or selects a suggested entity, a search is performed. The user can build a complex query combining entity queries with keyword queries. (The interface not only suggests entities, but also will auto 'complete' the suggestions. But then it's just a UI thing, either I click on an entity from the suggestions, or I press enter indicating I agree with the autocompletion. For both actions, a search should be performed).
 
 Example the system should allow to compose the query Leonardo Da Vinci life, where Leonardo is an entity while “life” is a keyword. 
 

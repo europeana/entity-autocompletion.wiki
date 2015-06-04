@@ -2,6 +2,6 @@ The entity autocompletion, as explained in the API description, is made of two c
 * SORL service, which allows insertions and access to the SORL index containing the entities
 * REST service, which runs the web app for the demo which enables entity autocompletion.
 
-In order to run the services, we create to separate screens (e.g. `screen -S sorl`) where we deploy the following bash scripts:
+In order to run the services, we create two separate screens (e.g. `screen -S sorl`) where we deploy the following bash scripts:
 * solr: `./scripts/start-solr-server.sh`
 * rest: `./scripts/start-rest-service.sh`

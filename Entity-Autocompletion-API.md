@@ -1,5 +1,7 @@
 # Europeana Entity Autocompletion API
 
+is currently available at: `http://node5.novello.isti.cnr.it:8888/`
+
 The Europeana Entity Autocompletion API will allow users to perform queries using standard keywords, entities, or both. The API suggests a list of entities that could be represented by the user query. e.g.,  for the query leonard, it would suggest the entities “Leonardo da Vinci” “Leo Tolstoy” or “Leonard Cohen”.  
 
 While the user types a query, the list of entities will evolve to present just the entities that could be represented by the current substring. As an example, if the user types “Pi”, entities like “Pisa” and “Picasso” could be suggested, but then if he adds a c, i.e., “Pic”, Pisa would be removed from the list of the candidates. 

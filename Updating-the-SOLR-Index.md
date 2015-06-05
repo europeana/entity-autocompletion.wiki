@@ -8,6 +8,9 @@ In order to recreate/update an index we must:
     1. cd europeana-entity-completion/solr/europeana/data
     2. rm -rf index
     3. Stop server solr (in screen) then RESTART: scripts/start-solr-server.sh
+* re-index new file:
+    1. run: `curl localhost:8080/update -H Content-type:text/json --data-binary @../data/input_agents.json`
+    2. run: `curl "localhost:8080/update?stream.body=<commit/>"`
 
 
 

@@ -5,14 +5,14 @@ In order to obtain the file to be indexed we need to process the file extracted 
 1. Extract entity
 `./scripts/dump-surface-forms.py data/input.json data/agents-entities.json data/people.json agent`
 2. Extract language surface form
-./scripts/export-language-surface-forms.py data/agents-entities.json data/20150406.json.gz data/agents-entities-with-lang.json
+`./scripts/export-language-surface-forms.py data/agents-entities.json data/20150406.json.gz data/agents-entities-with-lang.json`
 3. Add Wikipedia clicks
-./scripts/add-wikipedia-click-frequency-to-solr-documents.py data/wikipedia-click-frequencies.tsv.gz data/agents-entities-with-lang.json data/agents-entities-with-lang-and-wiki.json
+`./scripts/add-wikipedia-click-frequency-to-solr-documents.py data/wikipedia-click-frequencies.tsv.gz data/agents-entities-with-lang.json data/agents-entities-with-lang-and-wiki.json`
 4. Add Europeana doc freq
-./scripts/add-europeana-document-frequency-to-solr-documents.py ../europeana-tasks/europeana-df-sorted.tsv data/agents-entities-with-lang-and-wiki.json data/agents-entities-with-lang-and-wiki-and-europeana.json
+`./scripts/add-europeana-document-frequency-to-solr-documents.py ../europeana-tasks/europeana-df-sorted.tsv data/agents-entities-with-lang-and-wiki.json data/agents-entities-with-lang-and-wiki-and-europeana.json`
 **!** to obtain europeana-df-sorted.tsv follow the procedure in the next section
 5. Add Europeana enrichments
-./scripts/add-agents-enrichments.py data/agents_enrichments.csv data/agents-entities-with-lang-and-wiki-and-europeana.json data/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json
+`./scripts/add-agents-enrichments.py data/agents_enrichments.csv data/agents-entities-with-lang-and-wiki-and-europeana.json data/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json`
 
 For each entity we obtain a resulting json record:
 

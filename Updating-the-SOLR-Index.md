@@ -14,6 +14,8 @@ In order to recreate/update an index we must:
 
 It is also possible to "append" to the index, so for example without removing existent data we can also add concepts or places, running the 2 commands above (curl).
 
+The files currently loaded in the index are: [agents](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/agents-with-lang-and-wiki-and-europeana-and-enrichment-08-06-2015.json) and [concepts](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/concepts-and-clicks-08-06-2015.json).
+
 ***
 
 ## Change schema (add new field to index)

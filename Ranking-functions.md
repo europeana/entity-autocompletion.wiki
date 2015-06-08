@@ -6,5 +6,5 @@ The evaluation code can be found in `./log-processing/eval-ranking.py` where we 
 
 `python eval-ranking.py log-processing/lab-experiment-log-only-clicks.json` 
 
-The ranking function can be found in `./solr/europeana/conf/solrconfig.xml` in the **/suggest solr.SearchHandler**.
-If we want to change the ranking function we should re-compile and restart the SORL service.
+After deciding what ranking function to use, we can change the ranking function found in `./solr/europeana/conf/solrconfig.xml` in the **/suggest solr.SearchHandler**.
+After changing the ranking function, we need to re-compile and restart the SORL service.

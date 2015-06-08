@@ -19,10 +19,14 @@ The files currently loaded in the index are: [agents](https://github.com/europea
 ***
 
 ## Change schema (add new field to index)
-schema.xml
+The file to be changed is schema.xml.
+
+For example we recently wanted to add a new field named **enrichment** in the to be used in the ranking of entities retrieved.
+
+The following line was inserted in the <fields> section of the schema.xml.
+` <field name="enrichment" type="int" indexed="true" stored="true" />`
 
 ## Change config (request handlers for different languages)
 sorlconfig.xml
-
 
 

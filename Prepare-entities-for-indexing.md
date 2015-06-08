@@ -10,7 +10,9 @@ In order to obtain the file to be indexed we need to process the file extracted 
 `./scripts/add-wikipedia-click-frequency-to-solr-documents.py data/wikipedia-click-frequencies.tsv.gz data/agents-entities-with-lang.json data/agents-entities-with-lang-and-wiki.json`
 4. Add Europeana doc freq
 `./scripts/add-europeana-document-frequency-to-solr-documents.py ../europeana-tasks/europeana-df-sorted.tsv data/agents-entities-with-lang-and-wiki.json data/agents-entities-with-lang-and-wiki-and-europeana.json`
+
 **!** to obtain europeana-df-sorted.tsv follow the procedure in the next section
+
 5. Add Europeana enrichments
 `./scripts/add-agents-enrichments.py data/agents_enrichments.csv data/agents-entities-with-lang-and-wiki-and-europeana.json data/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json`
 

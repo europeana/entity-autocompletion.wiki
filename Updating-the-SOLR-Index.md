@@ -32,7 +32,7 @@ sorlconfig.xml
 
 The current ranking function is:
 
-	`<requestHandler name="/suggest" class="solr.SearchHandler">
+	<requestHandler name="/suggest" class="solr.SearchHandler">
 	<lst name="defaults">
 	<str name="echoParams">explicit</str>
 	<str name="defType">edismax</str>
@@ -42,6 +42,6 @@ The current ranking function is:
 	<str name="pf">text_suggest_edge^50.0</str>
 	<str name="bf">product(europeana_df,wikipedia_clicks,enrichment)</str>
 	</lst>
-	</requestHandler> `
+	</requestHandler> 
 
 The changes to the ranking function can be made in this section. 

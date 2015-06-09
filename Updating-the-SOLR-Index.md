@@ -27,7 +27,7 @@ The following line was inserted in the **\<fields\>** section of the schema.xml.
 
 ` <field name="enrichment" type="int" indexed="true" stored="true" />`
 
-## Change config (request handlers for different languages)
+## Change config (request handlers)
 sorlconfig.xml
 
 The current ranking function is:

@@ -10,17 +10,17 @@ After deciding what ranking function to use, we can change the ranking function 
 
 The current ranking function is:
 
-<requestHandler name="/suggest" class="solr.SearchHandler">
-<lst name="defaults">
-<str name="echoParams">explicit</str>
-<str name="defType">edismax</str>
-<str name="rows">10</str>
-<str name="fq">europeana_df:[1 TO *]</str>
-<str name="qf">text_suggest^30 text_suggest_ngram^50.0</str>
-<str name="pf">text_suggest_edge^50.0</str>
-<str name="bf">product(europeana_df,wikipedia_clicks,enrichment)</str>
-</lst>
-</requestHandler> 
+    <requestHandler name="/suggest" class="solr.SearchHandler">
+    <lst name="defaults">
+    <str name="echoParams">explicit</str>
+    <str name="defType">edismax</str>
+    <str name="rows">10</str>
+    <str name="fq">europeana_df:[1 TO *]</str>
+    <str name="qf">text_suggest^30 text_suggest_ngram^50.0</str>
+    <str name="pf">text_suggest_edge^50.0</str>
+    <str name="bf">product(europeana_df,wikipedia_clicks,enrichment)</str>
+    </lst>
+    </requestHandler> 
 
 The changes to the ranking function can be made in this section.
 

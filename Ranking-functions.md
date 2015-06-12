@@ -2,9 +2,11 @@ In order to evaluate how successful the entity ranking function for the auto-com
 
 Using this mapping we were able to test the average position of the correct entities in the suggestion list for the selected queries, with different types of ranking and boosting functions. We performed Grid Search for finding the best weights for the fields in the ranking function. Some of the achieved results are presented here: https://docs.google.com/spreadsheets/d/1fMiAbUVWOGq0l5Piqb-U8viySkiUNNGUu-Ey-KTgKAw/edit?usp=sharing.
 
-The evaluation code can be found in `./log-processing/eval-ranking.py` where we tested out the various ranking functions which can be seen in the document above. SOme documentation is also available in the evaluation script. The code can be run on the query log file containing the clicks recorded for each query:
+The evaluation code can be found in `./log-processing/eval-ranking.py` where we tested out the various ranking functions which can be seen in the document above. Some documentation is also available in the evaluation script. The code can be run on the query log file containing the clicks recorded for each query:
 
 `python eval-ranking.py log-processing/lab-experiment-log-only-clicks.json` 
+
+More details about the logging [User Activity Log documentation](https://github.com/europeana/entity-autocompletion/wiki/User-log-for-the-Autocompletion-Demo).
 
 After deciding what ranking function to use, we can change the ranking function found in `./solr/europeana/conf/solrconfig.xml` in the **/suggest solr.SearchHandler**.
 

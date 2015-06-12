@@ -1,4 +1,4 @@
-The functionality of the Logging can be seen in: `https://github.com/europeana/entity-autocompletion/blob/master/src/main/java/eu/europeana/util/RestRequestLogger.java`
+The functionality of the Logging can be seen in [RestRequestLogger.java](https://github.com/europeana/entity-autocompletion/blob/master/src/main/java/eu/europeana/util/RestRequestLogger.java) and is invocated by the REST service ([JsonPService](https://github.com/europeana/entity-autocompletion/blob/master/src/main/java/eu/europeana/suggest/rest/JsonpService.java)) which records actions by calling the **log** method.
 Everytime a user makes an action, that action is recorded in the log file, e.g. writes a letter or clicks on an entity.
 
 The log file produced by the users' activity (daily files) while using the demo can be found in: `./rest-logs`. 

@@ -8,6 +8,8 @@ It is also important to support:
 * Multiple ways to mention the same entity: Picasso could be referred as picasso, pablo ruiz picasso or pablo ruiz y picasso, it is important to catch all the different ways to mention an entity; 
 * Multiple languages: the API should support multiple languages: this means supporting mentions of an entity in different languages, as well as exposing the entity metadata in the required language (for example, Leonardo Da Vinci in French is Léonard de Vinci. 
 
+At the moment the Entity Collection contains the English surface forms, so the service works only for the English language. Other surface forms have been added to the index: Italian, French, German, so language specific auto-completion could be implemented. Moreover, the Entity Collections contains only entities of type AGENT and CONCEPT, so the service will only complete queries about agents.
+
 ### Keywords and Entities
 The user should be able to query mixing entities and simple keywords. This would be supported by the html interface and the javascript client. If the user selects one of the suggested entities, the system must show the selected entity in the query textbox, otherwise if the user avoid to select an entity for the substring the interface must present a keyword.
 
@@ -17,6 +19,6 @@ For example the system should allow to compose the query “Leonardo Da Vinci li
 
 **Please Note**: the javascript logic will have to query the rest service every time the user press a key (the request rate will have to be configurable, otherwise it could overaload the api, in the prototype we used the Twitter’s library Typeahead which allows to set up the client caching and the maximum rate).
 
-The Solr Server is queried by the rest service that implements the REST API described before. We have built a prototype which consists of a back end in Solr+Java, that exposes a REST service using JAX-RS. The GUI is built using the jQuery framework and the Twitter’s API called Typeahead, to implement the entity suggestions. Suggestions for a query are ranked using the Solr NGram Feature.
+### Software
 
-At the moment the Entity Collection contains the English surface forms, so the service works only for the English language. Other surface forms have been added to the index: Italian, French, German, so language specific auto-completion could be implemented. Moreover, the Entity Collections contains only entities of type AGENT and CONCEPT, so the service will only complete queries about agents.
+The Solr Server is queried by the rest service that implements the REST API described before. We have built a prototype which consists of a back end in Solr+Java, that exposes a REST service using JAX-RS. The GUI is built using the jQuery framework and the Twitter’s API called Typeahead, to implement the entity suggestions. Suggestions for a query are ranked using the Solr NGram Feature.

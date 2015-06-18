@@ -1,3 +1,5 @@
+The ranking function
+
 
 In [Ranking Evaluation Results](https://docs.google.com/spreadsheets/d/1fMiAbUVWOGq0l5Piqb-U8viySkiUNNGUu-Ey-KTgKAw/edit?usp=sharing) we can find several variations of the ranking function.
 

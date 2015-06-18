@@ -14,7 +14,7 @@ In order to be able to add the fields to the file that needs to be indexed, we m
 
 The resulting file is available in `./src/test/resources/`: [europeana-df-sorted.tsv](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/europeana-df-for-agents-24-04-sorted.tsv)
 
-#### How to obtain wiki_clicks and enrichments
+#### How to obtain wikipedia_clicks and enrichments
 
 Both file were pre-produced. They are available in `./src/test/resources/`: [wikipedia-click-frequencies.tsv.gz](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/wikipedia-click-frequencies.tsv.gz) and 
 [agents_enrichments.csv](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/agents_enrichments.csv).

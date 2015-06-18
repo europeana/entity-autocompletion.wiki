@@ -32,7 +32,7 @@ In order to obtain the file to be indexed we need to process the file extracted 
 3. Add Wikipedia clicks
 `./scripts/add-wikipedia-click-frequency-to-solr-documents.py ./src/test/resources/wikipedia-click-frequencies.tsv.gz ./src/test/resources/agents-entities-with-lang.json ./src/test/resources/agents-entities-with-lang-and-wiki.json`
 4. Add Europeana doc freq
-`./scripts/add-europeana-document-frequency-to-solr-documents.py ./src/test/resources/europeana-df-sorted.tsv ./src/test/resources/agents-entities-with-lang-and-wiki.json ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana.json`
+`./scripts/add-europeana-document-frequency-to-solr-documents.py ./src/test/resources/europeana-df-sorted.tsv ./src/test/resources/agents-entities-with-lang-and-wiki.json ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana.json`   
 **NB!** europeana-df-sorted.tsv file was produced after following the steps in Section 1.
 5. Add Europeana enrichments
 `./scripts/add-agents-enrichments.py ./src/test/resources/agents_enrichments.csv ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana.json ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json`

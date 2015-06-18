@@ -1,6 +1,8 @@
 For each entity we extract multiple names from many languages, provided by the Enrichment Framework, and add the desired fields along with the names (wikipedia_click, europeana_df, enrichments).
 
-In order to be able to add the fields to the file that needs to be indexed, we must first be able to extract them. In the following we explain: 1) how to extract the field values we are interested in (e.g. europeana_df) and 2) how to prepater the entities file for indexing.
+In order to be able to add the fields to the file that needs to be indexed, we must first be able to extract them. In the following we explain: 1) how to extract the field values we are interested in (e.g. europeana_df) and 2) how to prepare the entities file for indexing.
+
+***
 
 ### 1) Extracting the field values 
 
@@ -11,6 +13,8 @@ In order to be able to add the fields to the file that needs to be indexed, we m
 - Run: ./scripts/get-entity-document-frequency.py 
 
 #### How to obtain wiki_clicks
+
+***
 
 ### 2) Create entities file for indexing  
 
@@ -29,9 +33,10 @@ In order to obtain the file to be indexed we need to process the file extracted 
 5. Add Europeana enrichments
 `./scripts/add-agents-enrichments.py data/agents_enrichments.csv data/agents-entities-with-lang-and-wiki-and-europeana.json data/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json`
 
+***
+
 For each entity we obtain a resulting json record:
 
 `"{"de_labels": ["Charles Baudelaire"], "freebase_same_as": 0, "it_labels": ["Charles Baudelaire"], "same_as_n": 80, "text": ["Charles Baudelaire", "Baudelaire, Charles"], "enrichment": 82, "uri": "http://dbpedia.org/resource/Charles_Baudelaire", "en_title": "Charles Baudelaire", "fr_labels": ["Charles-Pierre Baudelaire", "Charles Baudelaire", "Baudelaire, Charles"], "fr_title": "Charles Baudelaire", "de_title": "Charles Baudelaire", "it_title": "Charles Baudelaire", "wikipedia_clicks": 23174, "type": "agent", "europeana_df": 196}"`
 
 
-***

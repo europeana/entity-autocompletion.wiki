@@ -2,17 +2,17 @@ For each entity we extract multiple names from many languages, provided by the E
 
 In order to be able to add the fields to the file that needs to be indexed, we must first be able to extract them. In the following we explain: 1) how to extract the field values we are interested in (e.g. europeana_df) and 2) how to prepater the entities file for indexing.
 
-## 1) Extracting the field values 
+### 1) Extracting the field values 
 
-### How to obtain europeana_df (Europeana document frequency):
+#### How to obtain europeana_df (Europeana document frequency):
 - We need to retrieve correct entities from Europeana with their frequency. In order to do that we query Europeana with or queries built from “label” and “text” fields. Some preprocessing can also be done, we can eliminare single word labels/text and label/text containing one letter only from the OR queries. e.g. `who:"Raffaello Sanzio" OR who:"Raphael peintre"`
 - Input: the file from Cesare, containing fields like: text or [lang]_labels
 - Output: file with the Entity name and Europeana document frequency, namely the number of results retrieved from Europeana
 - Run: ./scripts/get-entity-document-frequency.py 
 
-### How to obtain wiki_clicks
+#### How to obtain wiki_clicks
 
-## 2) Create entities file for indexing  
+### 2) Create entities file for indexing  
 
 In order to obtain the file to be indexed we need to process the file extracted from the _Harvest and mapping software (Cesare C.)_ and add the fields that we are interested in, following the next steps:
 

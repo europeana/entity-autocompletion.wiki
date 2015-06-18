@@ -1,1 +1,0 @@
-[Home](https://github.com/europeana/entity-autocompletion/wiki)

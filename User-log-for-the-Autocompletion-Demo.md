@@ -31,7 +31,7 @@ Example:
 
 `"time":1426099371976,"timeStr":"Mar 11, 2015 7:42:51 PM","ip":"146.48.82.89","userAgent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10.8; rv:36.0) Gecko/20100101 Firefox/36.0","clickPos":1}`
 
-Note that click position starts from 0, so `"clickPos":1` means the second entity has been selected.
+**!** Note that click position starts from 0, so `"clickPos":1` means the second entity has been selected.
 
 The log file produced by the users' activity (daily files) while using the demo can be found in: `./rest-logs`. 
 For evaluating the ranking, we use the query log to see the clicked entities corresponding to queries. 

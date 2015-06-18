@@ -12,7 +12,12 @@ In order to be able to add the fields to the file that needs to be indexed, we m
 - Output: file with the Entity name and Europeana document frequency, namely the number of results retrieved from Europeana
 - Run: ./scripts/get-entity-document-frequency.py 
 
-#### How to obtain wiki_clicks
+The resulting file is available in `./src/test/resources/`: [europeana-df-sorted.tsv](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/europeana-df-for-agents-24-04-sorted.tsv)
+
+#### How to obtain wiki_clicks and enrichments
+
+Both file were pre-produced. They are available in `./src/test/resources/`: [wikipedia-click-frequencies.tsv.gz](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/wikipedia-click-frequencies.tsv.gz) and 
+[agents_enrichments.csv](https://github.com/europeana/entity-autocompletion/blob/master/src/test/resources/agents_enrichments.csv).
 
 ***
 
@@ -21,22 +26,19 @@ In order to be able to add the fields to the file that needs to be indexed, we m
 In order to obtain the file to be indexed we need to process the file extracted from the _Harvest and mapping software (Cesare C.)_ and add the fields that we are interested in, following the next steps:
 
 1. Extract entity
-`./scripts/dump-surface-forms.py data/input.json data/agents-entities.json data/people.json agent`
+`./scripts/dump-surface-forms.py data/input.json ./src/test/resources/agents-entities.json ./src/test/resources/people.json agent`
 2. Extract language surface form
-`./scripts/export-language-surface-forms.py data/agents-entities.json data/20150406.json.gz data/agents-entities-with-lang.json`
+`./scripts/export-language-surface-forms.py ./src/test/resources/agents-entities.json ./src/test/resources/20150406.json.gz ./src/test/resources/agents-entities-with-lang.json`
 3. Add Wikipedia clicks
-`./scripts/add-wikipedia-click-frequency-to-solr-documents.py data/wikipedia-click-frequencies.tsv.gz data/agents-entities-with-lang.json data/agents-entities-with-lang-and-wiki.json`
+`./scripts/add-wikipedia-click-frequency-to-solr-documents.py ./src/test/resources/wikipedia-click-frequencies.tsv.gz ./src/test/resources/agents-entities-with-lang.json ./src/test/resources/agents-entities-with-lang-and-wiki.json`
 4. Add Europeana doc freq
-`./scripts/add-europeana-document-frequency-to-solr-documents.py ../europeana-tasks/europeana-df-sorted.tsv data/agents-entities-with-lang-and-wiki.json data/agents-entities-with-lang-and-wiki-and-europeana.json`
-**NB!** to obtain europeana-df-sorted.tsv, please follow the procedure in the next section.
-
+`./scripts/add-europeana-document-frequency-to-solr-documents.py ./src/test/resources/europeana-df-sorted.tsv ./src/test/resources/agents-entities-with-lang-and-wiki.json ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana.json`
+**NB!** europeana-df-sorted.tsv file was produced after following the steps in Section 1.
 5. Add Europeana enrichments
-`./scripts/add-agents-enrichments.py data/agents_enrichments.csv data/agents-entities-with-lang-and-wiki-and-europeana.json data/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json`
+`./scripts/add-agents-enrichments.py ./src/test/resources/agents_enrichments.csv ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana.json ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json`
 
 ***
 
 For each entity we obtain a resulting json record:
 
 `"{"de_labels": ["Charles Baudelaire"], "freebase_same_as": 0, "it_labels": ["Charles Baudelaire"], "same_as_n": 80, "text": ["Charles Baudelaire", "Baudelaire, Charles"], "enrichment": 82, "uri": "http://dbpedia.org/resource/Charles_Baudelaire", "en_title": "Charles Baudelaire", "fr_labels": ["Charles-Pierre Baudelaire", "Charles Baudelaire", "Baudelaire, Charles"], "fr_title": "Charles Baudelaire", "de_title": "Charles Baudelaire", "it_title": "Charles Baudelaire", "wikipedia_clicks": 23174, "type": "agent", "europeana_df": 196}"`
-
-

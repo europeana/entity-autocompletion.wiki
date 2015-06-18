@@ -4,6 +4,8 @@ The Europeana Entity Autocompletion API allows users to perform queries using st
 
 While the user types a query, the list of entities evolves to present just the entities that could be represented by the current substring. As an example, if the user types “Pi”, entities like “Pisa” and “Picasso” could be suggested, but then if he adds a c, i.e., “Pic”, Pisa would be removed from the list of the candidates. 
 
+![Autocompletion example](https://www.dropbox.com/s/6bbvzy33b6z8rgr/EuropeanaDemo.png?dl=0)
+
 It is also important to support:
 * Multiple ways to mention the same entity: Picasso could be referred as picasso, pablo ruiz picasso or pablo ruiz y picasso, it is important to catch all the different ways to mention an entity; 
 * Multiple languages: the API should support multiple languages: this means supporting mentions of an entity in different languages, as well as exposing the entity metadata in the required language (for example, Leonardo Da Vinci in French is Léonard de Vinci. 

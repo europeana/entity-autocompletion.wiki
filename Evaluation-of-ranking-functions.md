@@ -6,4 +6,6 @@ The evaluation code can be found in `./log-processing/eval-ranking.py` where we 
 
 `python eval-ranking.py log-processing/lab-experiment-log-only-clicks.json` 
 
+The result represents the average position of the correct entities in the retrieved list of suggestions.
+
 More details about the logging [User Activity Log documentation](https://github.com/europeana/entity-autocompletion/wiki/User-log-for-the-Autocompletion-Demo).

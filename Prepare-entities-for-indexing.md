@@ -1,6 +1,6 @@
 For each entity we extract multiple names from many languages, provided by the Enrichment Framework, and add the desired fields along with the names (wikipedia_click, europeana_df, enrichments).
 
-## In order to be able to add the fields to the file that needs to be indexed, we must first be able to extract them. In the following we explain: 1) how to extract the field values we are interested in (e.g. europeana_df) and 2) how to prepater the entities file for indexing.
+In order to be able to add the fields to the file that needs to be indexed, we must first be able to extract them. In the following we explain: 1) how to extract the field values we are interested in (e.g. europeana_df) and 2) how to prepater the entities file for indexing.
 
 ## Extracting the values for europeana_df and wikipedia_click
 

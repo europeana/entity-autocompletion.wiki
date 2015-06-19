@@ -30,8 +30,7 @@ The current ranking function we use for the demo is:
     </lst>
     </requestHandler> 
 
-The main fields are:
-
+The main fields involved in the calculation of the scores are:
 * text_suggest
 * text_suggest_ngram
 * text_suggest_edge
@@ -40,7 +39,6 @@ The main fields are:
 * enrichment
 
 The main elements of the ranking function are: 
-
 * q - Defines the raw input strings for the query.
 * qf - Query Fields: specifies the fields in the index on which to perform the query. If absent, defaults to df.
 * pf - Phrase Fields: boosts the score of documents in cases where all of the terms in the q parameter appear in close proximity
@@ -48,8 +46,9 @@ The main elements of the ranking function are:
 
 For more details, the parameters of the ranking function are explained here: [The DisMax Query Parser](https://cwiki.apache.org/confluence/display/solr/The+DisMax+Query+Parser).
 
+*** 
 
-In [Ranking Evaluation Results](https://docs.google.com/spreadsheets/d/1fMiAbUVWOGq0l5Piqb-U8viySkiUNNGUu-Ey-KTgKAw/edit?usp=sharing) we can find several variations of the ranking function with evaluation results. 
+In [Ranking Evaluation Results](https://docs.google.com/spreadsheets/d/1fMiAbUVWOGq0l5Piqb-U8viySkiUNNGUu-Ey-KTgKAw/edit?usp=sharing) we can find several variations of the ranking function with evaluation results. For more details on the evaluation please visit [Evaluation of ranking functions](https://github.com/europeana/entity-autocompletion/wiki/Evaluation-of-ranking-functions)
 
 After deciding what ranking function to use, we can change the ranking function found in `./solr/europeana/conf/solrconfig.xml` in the **/suggest solr.SearchHandler**. The changes to the ranking function can be made in this section.
 

@@ -23,7 +23,15 @@ The main fields are:
 * wikipedia_clicks
 * enrichment
 
-The main parameters of the ranking function are explained here: [The DisMax Query Parser](https://cwiki.apache.org/confluence/display/solr/The+DisMax+Query+Parser)
+The main elements of the ranking function are: 
+
+* q - Defines the raw input strings for the query.
+* qf - Query Fields: specifies the fields in the index on which to perform the query. If absent, defaults to df.
+* pf - Phrase Fields: boosts the score of documents in cases where all of the terms in the q parameter appear in close proximity
+* bf - Boost Functions: specifies functions to be applied to boosts.
+
+For more details, the parameters of the ranking function are explained here: [The DisMax Query Parser](https://cwiki.apache.org/confluence/display/solr/The+DisMax+Query+Parser)
+
 
 In [Ranking Evaluation Results](https://docs.google.com/spreadsheets/d/1fMiAbUVWOGq0l5Piqb-U8viySkiUNNGUu-Ey-KTgKAw/edit?usp=sharing) we can find several variations of the ranking function with evaluation results. 
 

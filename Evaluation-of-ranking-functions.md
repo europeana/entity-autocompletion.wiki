@@ -8,4 +8,11 @@ The evaluation code can be found in `./log-processing/eval-ranking.py` where we 
 
 The result represents the average position of the correct entities in the retrieved list of suggestions.
 
+### More on logging
 More details about the logging [User Activity Log documentation](https://github.com/europeana/entity-autocompletion/wiki/User-log-for-the-Autocompletion-Demo).
+
+### Changing the ranking function
+
+After deciding what ranking function to use, we can change the ranking function found in `./solr/europeana/conf/solrconfig.xml` in the **/suggest solr.SearchHandler**. The changes to the ranking function can be made in this section.
+
+After changing the ranking function, we need to re-compile and restart the SORL service (instruction available in [README.md](https://github.com/europeana/entity-autocompletion/blob/master/README.md)).

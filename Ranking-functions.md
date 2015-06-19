@@ -1,3 +1,19 @@
+The ranking of the entity suggestions works in the following way:
+* Each entity is represented as a document with several fields: pref names in several languages, alt labels in several languages, type, etc.
+* the documents representing the entities are indexed in a solr core
+* for each language the solr core has a copyfield containing all the pref-label/alt-labels for a language, English labels are injected in all the copyfields.
+* the language copyfields are then indexed in two other fields: `[language]_text_suggest_ngram` (for English we simply have `text_suggest_ngram` ) and `[language]_text_suggest_edge` (for English we simply have `text_suggest_edge`)
+    * the fields _**text_suggest_edge**_, have type 'text_suggest_edge' (see the Solr schema.xml). They contain, for each term, all the ngrams with length between 1 and 30 (e.g., picasso -> p, pi,ic, pic,ica, pica, picas ...). Given a query, it returns only the documents that match the beginning of the query,(so p.picasso won’t match picasso).
+    * fields in _**text_suggest_ngram**_,  have type 'text_suggest_ngram' (see the solr schema.xml), they contain, for each term, all the ngrams with length between 1 and 20 (e.g., picasso -> p, pi,ic,ica, pic, pica, picas ...). given a query then it returns only the documents that have a ngram matching the query ( picasso will match p.picasso).
+* given a query then the matching entities are retrieved and ranked using 
+   	 `<str name="qf">[lang]_text_suggest^30 [lang]_text_suggest_ngram^50.0 </str>`
+the entities are ranked boosting more if the query matches an ngram of the query, then the resulting score is multiplied for the boost score;
+
+We tried different boosting scores, using the following features:
+* `[enrichment]` The number of enrichments extracted from Europeana (provided by Hugo)
+* `[wikipedia_clicks]`  Wikipedia Clicks, wikipedia recently released a dataset containing the number of views for each article, we use this number as a signal of global relevance for an entity.
+* `[europeana_df]` Europeana Document Frequency, the number of documents related to the entity in Europeana. We use this feature for evaluating the local relevance of an entity.
+
 The SORL ranking function allow multiple parameters (more on this here: https://cwiki.apache.org/confluence/display/solr/Function+Queries)
 
 The current ranking function we use for the demo is:
@@ -30,7 +46,7 @@ The main elements of the ranking function are:
 * pf - Phrase Fields: boosts the score of documents in cases where all of the terms in the q parameter appear in close proximity
 * bf - Boost Functions: specifies functions to be applied to boosts.
 
-For more details, the parameters of the ranking function are explained here: [The DisMax Query Parser](https://cwiki.apache.org/confluence/display/solr/The+DisMax+Query+Parser)
+For more details, the parameters of the ranking function are explained here: [The DisMax Query Parser](https://cwiki.apache.org/confluence/display/solr/The+DisMax+Query+Parser).
 
 
 In [Ranking Evaluation Results](https://docs.google.com/spreadsheets/d/1fMiAbUVWOGq0l5Piqb-U8viySkiUNNGUu-Ey-KTgKAw/edit?usp=sharing) we can find several variations of the ranking function with evaluation results. 

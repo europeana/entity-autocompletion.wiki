@@ -48,6 +48,8 @@ For more details, the parameters of the ranking function are explained here: [Th
 
 *** 
 
+### Trying out different ranking functions and parameter weighing schemes
+
 In [Ranking Evaluation Results](https://docs.google.com/spreadsheets/d/1fMiAbUVWOGq0l5Piqb-U8viySkiUNNGUu-Ey-KTgKAw/edit?usp=sharing) we can find several variations of the ranking function with evaluation results. For more details on the evaluation please visit [Evaluation of ranking functions](https://github.com/europeana/entity-autocompletion/wiki/Evaluation-of-ranking-functions)
 
 After deciding what ranking function to use, we can change the ranking function found in `./solr/europeana/conf/solrconfig.xml` in the **/suggest solr.SearchHandler**. The changes to the ranking function can be made in this section.

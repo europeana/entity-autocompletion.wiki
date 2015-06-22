@@ -30,6 +30,8 @@ The current ranking function we use for the demo is:
     </lst>
     </requestHandler> 
 
+**!** It is important to note that for certain entities we do not have values regarding wikipedia_clicks or enrichment, thus the implicit value is **-1**. This value can influence the ranking as it can yield negative scores. This aspect is not solved yet and needs further understanding before putting it in production. (For concepts, since enrichments are always missing the implicit value is 1 thus does not affect the product)
+
 The main fields involved in the calculation of the scores are:
 * text_suggest
 * text_suggest_ngram

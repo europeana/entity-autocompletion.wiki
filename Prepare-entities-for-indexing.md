@@ -37,7 +37,7 @@ In order to obtain the file to be indexed we need to process the file extracted 
 5. Add Europeana enrichments
 `./scripts/add-agents-enrichments.py ./src/test/resources/agents_enrichments.csv ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana.json ./src/test/resources/agents-entities-with-lang-and-wiki-and-europeana-and-enrichments.json`
 
-**!** Note that the same process can be used also for generating **Concepts** or other types of entities. For the Concept entities we have a script `./scripts/add-concept-enrichments.py` which add the enrichment field with value **1** for each concept.
+**!** Note that the same process can be used also for generating **Concepts** or other types of entities. For the Concept entities we have a script `./scripts/add-concept-enrichments.py` which add the enrichment field with value **1** for each concept, since we currently have no values for concept enrichment and 1 is neutral for the boosted product.
 
 ***
 
